@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nota WOW Kimia: Asid, Bes & Air</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #f0f4f8; /* Softer background */
+        }
+        .tab-btn {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .tab-btn.active {
+            color: #4338ca; /* Indigo-700 */
+        }
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            border-radius: 2px;
+            background-color: #4338ca; /* Indigo-700 */
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        #desktop-nav { transition: max-height 0.4s ease-in-out; }
+        .quiz-option input:checked + label {
+            background-color: #4f46e5;
+            color: white;
+            border-color: #4338ca;
+            transform: scale(1.02);
+        }
+        .info-card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .icon-bg {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9999px;
+            width: 4rem;
+            height: 4rem;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-6 lg:p-8">
+
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <div class="inline-block p-4 bg-white rounded-full shadow-lg mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                </svg>
+            </div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-800">Kimia: Asid, Bes & Peranan Air</h1>
+            <p class="text-lg text-gray-500 mt-2">Nota Interaktif Penuh Visual</p>
+        </header>
+
+        <!-- Tab Navigation -->
+        <nav class="bg-white/70 backdrop-blur-md rounded-xl shadow-md mb-8 sticky top-4 z-20 p-2">
+            <div class="md:hidden flex justify-between items-center">
+                <span class="font-bold text-lg text-indigo-700 ml-2">Pilih Tajuk</span>
+                <button id="mobile-menu-btn" class="p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+            <div id="desktop-nav" class="hidden md:flex flex-col md:flex-row md:justify-around md:gap-2 max-h-0 md:max-h-full overflow-hidden">
+                <button class="tab-btn active font-semibold py-3 px-4 flex items-center justify-center gap-2" data-tab="asid">Definisi Asid</button>
+                <button class="tab-btn font-semibold py-3 px-4 flex items-center justify-center gap-2" data-tab="alkali">Definisi Alkali</button>
+                <button class="tab-btn font-semibold py-3 px-4 flex items-center justify-center gap-2" data-tab="eksperimen">Eksperimen</button>
+                <button class="tab-btn font-semibold py-3 px-4 flex items-center justify-center gap-2" data-tab="harian">Aplikasi Harian</button>
+                <button class="tab-btn font-semibold py-3 px-4 flex items-center justify-center gap-2" data-tab="kuiz">Kuiz</button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main id="tab-content-container">
+            <!-- Tab 1: Definisi Asid -->
+            <div id="asid" class="tab-content active space-y-8">
+                <section class="info-card p-6 md:p-8">
+                    <div class="flex items-center gap-4 mb-4">
+                         <div class="icon-bg bg-red-100"><span class="text-3xl font-bold text-red-600">H⁺</span></div>
+                        <h2 class="text-2xl font-bold text-indigo-700">Apakah itu Asid?</h2>
+                    </div>
+                    <p class="text-gray-600 mb-6 bg-indigo-50 p-4 rounded-lg">Asid ialah bahan kimia yang <span class="font-bold text-indigo-700">mengion di dalam air</span> untuk menghasilkan <span class="font-bold text-red-600">ion hidrogen (H⁺)</span>.</p>
+                    
+                     <h3 class="font-bold text-lg mt-6 mb-4 text-indigo-800">Peranan Ajaib Air dalam Keasidan</h3>
+                    <ul class="list-disc list-inside text-gray-700 space-y-3 p-4 bg-gray-50 rounded-lg">
+                        <li><strong class="text-red-600">Tanpa air</strong>, bahan seperti gas hidrogen klorida (HCl) wujud sebagai <strong class="text-indigo-700">molekul neutral</strong> dan tidak menunjukkan sifat asid.</li>
+                        <li>Apabila dilarutkan <strong class="text-blue-600">di dalam air</strong>, molekul air akan membantu molekul asid untuk <strong class="text-green-600">mengion</strong> (terurai) kepada ion-ionnya.</li>
+                        <li>Proses pengionan ini menghasilkan <strong class="text-red-600">ion hidrogen (H⁺)</strong> yang bebas bergerak di dalam larutan.</li>
+                        <li>Kehadiran <strong class="font-bold text-red-700">ion H⁺</strong> inilah yang <span class="bg-yellow-200 px-1 rounded">bertanggungjawab sepenuhnya</span> memberikan <strong class="text-indigo-700">sifat-sifat asid</strong> (rasa masam, menukar litmus biru ke merah, mengakis, dll.).</li>
+                    </ul>
+                </section>
+
+                <section class="info-card p-6 md:p-8">
+                    <div class="flex items-center gap-4 mb-4">
+                         <div class="icon-bg bg-indigo-100">
+                             <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.657 7.343A8 8 0 0117.657 18.657z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.879 16.121A3 3 0 1014.12 11.88l-4.242 4.242z" /></svg>
+                         </div>
+                        <h2 class="text-2xl font-bold text-indigo-700">Kebesan & Kekuatan Asid</h2>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                             <h3 class="font-bold text-lg mb-2">Kebesan: Bilangan H⁺ Boleh Dihasilkan</h3>
+                             <p class="text-sm text-gray-600 mb-4">Merujuk kepada bilangan ion H⁺ yang dapat dihasilkan oleh satu molekul asid.</p>
+                            <div class="space-y-3">
+                                <div class="bg-gray-50 p-3 rounded-md"><strong>Monoprotik:</strong> 1 Ion H⁺ (HCl → H⁺ + Cl⁻)</div>
+                                <div class="bg-gray-50 p-3 rounded-md"><strong>Diprotik:</strong> 2 Ion H⁺ (H₂SO₄ → 2H⁺ + SO₄²⁻)</div>
+                                <div class="bg-gray-50 p-3 rounded-md"><strong>Triprotik:</strong> 3 Ion H⁺ (H₃PO₄ ⇌ 3H⁺ + PO₄³⁻)</div>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg mb-2">Kekuatan: Darjah Pengionan</h3>
+                            <p class="text-sm text-gray-600 mb-4">Merujuk kepada peratusan molekul asid yang mengion di dalam air.</p>
+                             <div class="space-y-3">
+                                <div class="border-l-4 border-blue-500 p-3 bg-blue-50"><strong>Asid Kuat:</strong> Mengion 100% di dalam air. Semua molekul terurai, menghasilkan kepekatan ion H⁺ yang sangat tinggi.</div>
+                                <div class="border-l-4 border-red-500 p-3 bg-red-50"><strong>Asid Lemah:</strong> Mengion separa sahaja. Hanya sebahagian kecil molekul terurai, menghasilkan kepekatan ion H⁺ yang rendah.</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="info-card bg-gradient-to-br from-indigo-500 to-purple-600 text-white p-6 md:p-8">
+                     <h2 class="text-2xl font-bold text-center mb-4 text-yellow-200">🔬 Mari Terokai Lebih Dalam! 🔬</h2>
+                     <p class="text-center mb-6">Bagaimana kita boleh 'melihat' perbezaan kekuatan asid di makmal?</p>
+
+                     <h3 class="font-bold text-xl mb-4 text-center">1. Infografik: Kekonduksian Elektrik</h3>
+                     <p class="text-center text-sm mb-4">Kepekatan ion yang tinggi dalam asid kuat membolehkannya mengkonduksi elektrik dengan lebih cekap!</p>
+                     
+                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-white/10 p-4 rounded-lg backdrop-blur-sm">
+                        <!-- Asid Lemah -->
+                        <div class="text-center">
+                            <h4 class="font-bold text-lg mb-2">Asid Lemah</h4>
+                            <svg class="w-24 h-24 mx-auto mb-2" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M40 75 C 40 85, 60 85, 60 75 L 60 65 L 40 65 Z" fill="#A0AEC0"/><rect x="45" y="60" width="10" height="5" fill="#CBD5E0"/><circle cx="50" cy="45" r="15" fill="#FBBF24" opacity="0.4"/><line x1="20" y1="95" x2="40" y2="75" stroke="#A0AEC0" stroke-width="2"/><line x1="80" y1="95" x2="60" y2="75" stroke="#A0AEC0" stroke-width="2"/></svg>
+                             <p class="text-sm">Kepekatan ion H⁺ rendah, jadi kekonduksian elektrik rendah, <span class="font-bold">mentol malap.</span></p>
+                        </div>
+                        <!-- Asid Kuat -->
+                         <div class="text-center">
+                            <h4 class="font-bold text-lg mb-2">Asid Kuat</h4>
+                            <svg class="w-24 h-24 mx-auto mb-2" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M40 75 C 40 85, 60 85, 60 75 L 60 65 L 40 65 Z" fill="#A0AEC0"/><rect x="45" y="60" width="10" height="5" fill="#CBD5E0"/><circle cx="50" cy="45" r="15" fill="#FBBF24"/><line x1="50" y1="25" x2="50" y2="15" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/><line x1="35" y1="30" x2="28" y2="23" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/><line x1="65" y1="30" x2="72" y2="23" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/><line x1="20" y1="95" x2="40" y2="75" stroke="#A0AEC0" stroke-width="2"/><line x1="80" y1="95" x2="60" y2="75" stroke="#A0AEC0" stroke-width="2"/></svg>
+                            <p class="text-sm">Kepekatan ion H⁺ tinggi, jadi kekonduksian elektrik tinggi, <span class="font-bold">mentol terang.</span></p>
+                        </div>
+                    </div>
+
+                    <h3 class="font-bold text-xl mt-8 mb-4 text-center">2. Perbezaan Zarah dalam Larutan</h3>
+                    <div class="grid grid-cols-2 gap-4 text-center">
+                        <div class="bg-white/10 p-4 rounded-lg backdrop-blur-sm">
+                            <h4 class="font-bold">Asid Kuat (HCl)</h4>
+                            <p class="text-sm">Hampir tiada molekul HCl. Larutan dipenuhi ion H⁺ dan Cl⁻.</p>
+                            <div class="mt-2 text-3xl">
+                                <span title="Ion Hidrogen">🔴</span> <span title="Ion Klorida">🔵</span> <span title="Ion Hidrogen">🔴</span> <span title="Ion Klorida">🔵</span> <span title="Ion Hidrogen">🔴</span> <span title="Ion Klorida">🔵</span>
+                            </div>
+                        </div>
+                         <div class="bg-white/10 p-4 rounded-lg backdrop-blur-sm">
+                            <h4 class="font-bold">Asid Lemah (CH₃COOH)</h4>
+                            <p class="text-sm">Kebanyakan wujud sebagai molekul CH₃COOH. Hanya sedikit ion.</p>
+                             <div class="mt-2 text-3xl">
+                                <span title="Molekul Asid">🟢</span> <span title="Molekul Asid">🟢</span> <span title="Ion Hidrogen">🔴</span> <span title="Ion Asetat">🟣</span> <span title="Molekul Asid">🟢</span> <span title="Molekul Asid">🟢</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="font-bold text-xl mt-8 mb-4 text-center">3. Kekuatan Asid dalam Kehidupan</h3>
+                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
+                        <div class="bg-white/10 p-4 rounded-lg backdrop-blur-sm">
+                           <h4 class="font-bold">Cuka (Asid Etanoik Lemah)</h4>
+                           <p class="text-sm">Cukup kuat untuk memberi rasa masam pada makanan dan bertindak sebagai pengawet, tetapi selamat untuk dimakan.</p>
+                        </div>
+                        <div class="bg-white/10 p-4 rounded-lg backdrop-blur-sm">
+                            <h4 class="font-bold">Asid Bateri (Asid Sulfurik Kuat)</h4>
+                            <p class="text-sm">Sangat reaktif dan mengakis. Keupayaannya menghasilkan banyak ion membolehkan ia menghasilkan cas elektrik dalam bateri kereta.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            <!-- Tab 2: Definisi Alkali -->
+            <div id="alkali" class="tab-content space-y-8">
+                 <section class="info-card p-6 md:p-8">
+                    <div class="flex items-center gap-4 mb-4">
+                         <div class="icon-bg bg-sky-100"><span class="text-3xl font-bold text-sky-600">OH⁻</span></div>
+                        <h2 class="text-2xl font-bold text-teal-700">Apakah itu Bes & Alkali?</h2>
+                    </div>
+                     <div class="grid md:grid-cols-2 gap-4 mb-6">
+                        <div class="bg-gray-100 p-4 rounded-lg">
+                            <h3 class="font-bold text-lg">Bes (Base)</h3>
+                            <p class="text-sm">Bahan kimia yang bertindak balas dengan asid untuk menghasilkan garam dan air sahaja.</p>
+                        </div>
+                        <div class="bg-teal-50 p-4 rounded-lg">
+                            <h3 class="font-bold text-lg text-teal-800">Alkali (Alkali)</h3>
+                            <p class="text-sm">Bes yang <span class="font-bold text-teal-700">larut dalam air</span> dan mengion untuk menghasilkan <span class="text-sky-600">ion hidroksida (OH⁻)</span>.</p>
+                        </div>
+                    </div>
+                    <div class="relative p-6 bg-yellow-100 text-yellow-800 rounded-lg flex items-start gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        <p><strong class="font-bold">Fakta Penting:</strong> Semua alkali ialah bes, tetapi bukan semua bes ialah alkali (kerana sesetengah bes tidak larut dalam air!).</p>
+                    </div>
+                </section>
+                <section class="info-card p-6 md:p-8">
+                     <div class="flex items-center gap-4 mb-4">
+                         <div class="icon-bg bg-teal-100">
+                             <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-teal-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                         </div>
+                        <h2 class="text-2xl font-bold text-teal-700">Kekuatan Alkali & Skala pH</h2>
+                    </div>
+                     <p class="text-gray-600 mb-6">Sama seperti asid, kekuatan alkali bergantung pada darjah pengionannya di dalam air untuk menghasilkan ion OH⁻.</p>
+                     
+                     <div class="grid md:grid-cols-2 gap-6 mt-4 text-left">
+                         <div class="bg-purple-50 p-4 rounded-lg">
+                             <h3 class="font-bold text-purple-800 mb-2">Alkali Lemah</h3>
+                             <p class="text-sm">Mengion <span class="font-bold">separa</span> di dalam air. Hanya sebahagian kecil molekul mengion, menghasilkan kepekatan ion OH⁻ yang <span class="font-bold">rendah</span>.</p>
+                             <code class="block bg-gray-200 text-sm p-2 my-2 rounded">NH₃ + H₂O ⇌ NH₄⁺ + OH⁻</code>
+                         </div>
+                         <div class="bg-cyan-50 p-4 rounded-lg">
+                             <h3 class="font-bold text-cyan-800 mb-2">Alkali Kuat</h3>
+                             <p class="text-sm">Mengion <span class="font-bold">lengkap</span> di dalam air. Semua unit formula mengion, menghasilkan kepekatan ion OH⁻ yang <span class="font-bold">tinggi</span>.</p>
+                             <code class="block bg-gray-200 text-sm p-2 my-2 rounded">NaOH → Na⁺ + OH⁻</code>
+                         </div>
+                     </div>
+                     <div class="mt-6">
+                        <h3 class="font-bold text-lg mb-2 text-teal-700">Di Mana Kedudukan Alkali pada Skala pH?</h3>
+                        <div class="w-full bg-gray-100 rounded-full p-2">
+                            <div class="flex justify-between text-xs font-bold text-center text-gray-700">
+                                <div class="w-1/3">ASID</div>
+                                <div class="w-1/3">NEUTRAL</div>
+                                <div class="w-1/3">ALKALI</div>
+                            </div>
+                            <div class="flex h-8 mt-1 rounded-full overflow-hidden">
+                                <div class="w-1/3 bg-gradient-to-r from-red-500 to-yellow-400"></div>
+                                <div class="w-1/3 bg-green-500"></div>
+                                <div class="w-1/3 bg-gradient-to-r from-cyan-400 to-blue-600"></div>
+                            </div>
+                             <div class="flex justify-between text-xs font-bold mt-1">
+                                <span>0</span>
+                                <span>7</span>
+                                <span>14</span>
+                            </div>
+                        </div>
+                     </div>
+                </section>
+            </div>
+            
+            <!-- Tab 3: Eksperimen -->
+            <div id="eksperimen" class="tab-content space-y-8">
+                 <section class="info-card p-6 md:p-8">
+                    <div class="flex items-center gap-4 mb-4">
+                         <div class="icon-bg bg-orange-100">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-orange-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>
+                         </div>
+                        <h2 class="text-2xl font-bold text-orange-700">Dapatan Makmal</h2>
+                    </div>
+                     <div class="space-y-6">
+                         <div>
+                             <h3 class="font-bold text-lg mb-2 text-indigo-700">Aktiviti 6.1: Mengkaji Peranan Air pada Asid</h3>
+                             <p class="text-sm mb-2"><span class="font-semibold">Pernyataan Masalah:</span> Adakah air diperlukan untuk asid menunjukkan sifatnya?</p>
+                             <div class="overflow-x-auto bg-gray-50 p-4 rounded-lg">
+                                <table class="w-full text-left">
+                                     <thead><tr class="border-b"><th class="py-2 font-semibold">Bahan Ujian</th><th class="py-2 font-semibold">Pemerhatian</th></tr></thead>
+                                     <tbody>
+                                     <tr class="border-b"><td class="py-2 pr-4">Asid etanoik glasial + <span class="text-blue-600 font-bold">Air</span></td><td class="py-2 text-red-600 font-bold">Litmus biru → Merah</td></tr>
+                                     <tr><td class="py-2 pr-4">Asid etanoik glasial + <span class="font-bold">Propanon</span></td><td class="py-2">Tiada Perubahan</td></tr>
+                                     </tbody>
+                                </table>
+                             </div>
+                         </div>
+                         <div>
+                             <h3 class="font-bold text-lg mb-2 text-teal-700">Aktiviti 6.2: Mengkaji Peranan Air pada Alkali</h3>
+                              <p class="text-sm mb-2"><span class="font-semibold">Pernyataan Masalah:</span> Adakah air diperlukan untuk ammonia menunjukkan sifat kealkaliannya?</p>
+                              <div class="overflow-x-auto bg-gray-50 p-4 rounded-lg">
+                                <table class="w-full text-left">
+                                     <thead><tr class="border-b"><th class="py-2 font-semibold">Bahan Ujian</th><th class="py-2 font-semibold">Pemerhatian</th></tr></thead>
+                                     <tbody>
+                                     <tr class="border-b"><td class="py-2 pr-4">Gas ammonia + <span class="text-blue-600 font-bold">Air</span></td><td class="py-2 text-blue-600 font-bold">Litmus merah → Biru</td></tr>
+                                     <tr><td class="py-2 pr-4">Gas ammonia + <span class="font-bold">Propanon</span></td><td class="py-2">Tiada Perubahan</td></tr>
+                                     </tbody>
+                                </table>
+                             </div>
+                         </div>
+                     </div>
+                      <div class="mt-6 p-6 bg-green-50 text-green-800 rounded-lg flex items-start gap-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+                        <p><strong class="font-bold block">Kesimpulan Universal:</strong> Air adalah pelarut polar yang penting untuk membolehkan asid dan alkali mengion dan seterusnya menunjukkan sifat-sifat unik mereka. Pelarut organik seperti propanon tidak boleh melakukan perkara yang sama.</p>
+                      </div>
+                 </section>
+            </div>
+            
+             <!-- Tab 4: Aplikasi Harian -->
+            <div id="harian" class="tab-content space-y-8">
+                <section class="info-card p-6 md:p-8">
+                    <div class="flex items-center gap-4 mb-4">
+                         <div class="icon-bg bg-purple-100">
+                             <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+                         </div>
+                        <h2 class="text-2xl font-bold text-purple-700">Kimia di Sekeliling Kita</h2>
+                    </div>
+                     <p class="text-gray-600 mb-6">Asid dan alkali bukan hanya di dalam makmal, ia ada di mana-mana! Mari kita lihat aplikasinya yang menakjubkan dalam kehidupan seharian.</p>
+                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="bg-red-50 p-4 rounded-lg space-y-3">
+                           <h3 class="font-bold text-lg text-red-700 flex items-center gap-2">❤️ Kesihatan</h3>
+                           <p class="text-sm"><strong>Antasid (Bes):</strong> Ubat gastrik (cth: magnesium hidroksida) meneutralkan asid hidroklorik berlebihan di dalam perut.</p>
+                           <p class="text-sm"><strong>Ubat Gigi (Alkali):</strong> Meneutralkan asid yang dihasilkan oleh bakteria untuk mencegah kerosakan gigi (karies).</p>
+                        </div>
+                         <div class="bg-green-50 p-4 rounded-lg space-y-3">
+                           <h3 class="font-bold text-lg text-green-700 flex items-center gap-2">🍰 Industri Makanan</h3>
+                           <p class="text-sm"><strong>Cuka (Asid Lemah):</strong> Asid etanoik digunakan sebagai perasa dan pengawet semula jadi dalam jeruk dan sos.</p>
+                           <p class="text-sm"><strong>Serbuk Penaik (Bes):</strong> Bertindak balas dengan bahan berasid dalam adunan untuk membebaskan CO₂ yang menaikkan kek dan roti.</p>
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-lg space-y-3">
+                           <h3 class="font-bold text-lg text-blue-700 flex items-center gap-2">🧼 Kebersihan</h3>
+                           <p class="text-sm"><strong>Sabun (Alkali):</strong> Mengemulsi minyak dan gris, membolehkan kotoran dibilas dengan air.</p>
+                           <p class="text-sm"><strong>Pencuci Longkang (Alkali Kuat):</strong> Natrium hidroksida (NaOH) yang sangat mengakis melarutkan sisa organik seperti gris dan rambut.</p>
+                        </div>
+                        <div class="bg-orange-50 p-4 rounded-lg space-y-3">
+                           <h3 class="font-bold text-lg text-orange-700 flex items-center gap-2">🚜 Pertanian</h3>
+                           <p class="text-sm"><strong>Kapur (Bes):</strong> Kalsium karbonat atau kalsium hidroksida digunakan untuk meneutralkan tanah yang terlalu berasid agar sesuai untuk tanaman.</p>
+                           <p class="text-sm"><strong>Baja:</strong> Baja ammonium sulfat bersifat asid, manakala baja berasaskan nitrat boleh menjadi alkali, bergantung pada keperluan tanaman.</p>
+                        </div>
+                        <div class="bg-gray-100 p-4 rounded-lg space-y-3">
+                           <h3 class="font-bold text-lg text-gray-700 flex items-center gap-2">🏭 Industri & Alam Sekitar</h3>
+                           <p class="text-sm"><strong>Akumulator Kereta (Asid Kuat):</strong> Asid sulfurik bertindak sebagai elektrolit dalam bateri kereta.</p>
+                           <p class="text-sm"><strong>Hujan Asid:</strong> Gas sulfur dioksida dari kilang larut dalam air hujan membentuk asid sulfurik, yang merosakkan bangunan dan ekosistem.</p>
+                        </div>
+                        <div class="bg-purple-50 p-4 rounded-lg space-y-3">
+                           <h3 class="font-bold text-lg text-purple-700 flex items-center gap-2">🌺 Penunjuk Semula Jadi</h3>
+                           <p class="text-sm"><strong>Ekstrak Bunga & Sayur:</strong> Air panas digunakan untuk mengekstrak pigmen dari bunga raya atau kubis ungu, yang boleh bertindak sebagai penunjuk pH.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            <!-- Tab 5: Kuiz -->
+            <div id="kuiz" class="tab-content">
+                 <section class="info-card bg-gray-800 text-white p-6 md:p-8">
+                    <div id="quiz-start-screen" class="text-center">
+                         <div class="icon-bg bg-yellow-400/20 mx-auto mb-4">
+                             <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-yellow-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                         </div>
+                        <h2 class="text-2xl font-bold text-center text-yellow-300 mb-4">Cabaran Kuiz Pengukuhan</h2>
+                        <p class="text-center mb-6 text-gray-300">Uji kefahaman anda dengan 20 soalan rawak. Ayuh mulakan!</p>
+                        <button id="start-quiz-btn" class="bg-yellow-400 text-gray-800 font-bold py-3 px-8 rounded-full hover:bg-yellow-300 transition-transform transform hover:scale-105 text-lg">Mulakan Kuiz!</button>
+                    </div>
+
+                    <div id="quiz-container" class="hidden">
+                        <div class="flex justify-between items-center mb-4"><h3 class="text-xl font-semibold">Soalan <span id="question-number"></span> dari 20</h3></div>
+                        <div id="question-area" class="bg-gray-700 p-4 rounded-lg mb-4"></div>
+                        <div class="flex justify-end">
+                            <button id="next-question-btn" class="bg-indigo-500 text-white font-bold py-2 px-6 rounded hover:bg-indigo-400 transition-colors">Seterusnya</button>
+                        </div>
+                    </div>
+
+                    <div id="quiz-results-screen" class="hidden text-center">
+                        <h2 class="text-2xl font-bold text-yellow-300 mb-4">Keputusan Kuiz Anda</h2>
+                        <p class="text-6xl font-bold mb-2"><span id="final-score"></span>/20</p>
+                        <p id="score-message" class="mb-6 text-lg"></p>
+                        <button id="retry-quiz-btn" class="bg-yellow-400 text-gray-800 font-bold py-3 px-8 rounded-full hover:bg-yellow-300 transition-transform transform hover:scale-105 text-lg">Ulangi Cabaran</button>
+                    </div>
+                </section>
+            </div>
+        </main>
+        
+        <footer class="text-center mt-12 py-4">
+            <p class="text-gray-600 font-semibold">Cikgu Ramzi Rahim. Guru Cemerlang Kimia anda...</p>
+        </footer>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const navContainer = document.getElementById('desktop-nav');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = navContainer.classList.contains('hidden');
+            if (isHidden) {
+                navContainer.classList.remove('hidden');
+                setTimeout(() => { navContainer.style.maxHeight = navContainer.scrollHeight + 'px'; }, 10);
+            } else {
+                navContainer.style.maxHeight = '0px';
+                navContainer.addEventListener('transitionend', () => { navContainer.classList.add('hidden'); }, { once: true });
+            }
+        });
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const tabId = button.dataset.tab;
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                tabContents.forEach(content => content.classList.remove('active'));
+                button.classList.add('active');
+                document.getElementById(tabId).classList.add('active');
+
+                if (window.innerWidth < 768) {
+                    navContainer.style.maxHeight = '0px';
+                    navContainer.addEventListener('transitionend', () => { navContainer.classList.add('hidden'); }, { once: true });
+                }
+            });
+        });
+
+        const allQuestions = [
+            { type: 'mcq', question: 'Apakah ion yang bertanggungjawab untuk menunjukkan sifat asid?', options: ['OH⁻', 'H⁺', 'Cl⁻', 'Na⁺'], answer: 'H⁺' },
+            { type: 'mcq', question: 'Manakah antara berikut adalah asid kuat?', options: ['Asid etanoik', 'Asid karbonik', 'Asid sulfurik', 'Asid fosforik'], answer: 'Asid sulfurik' },
+            { type: 'dropdown', question: 'Asid diprotik menghasilkan ___ ion H⁺ bagi setiap molekul.', options: [1, 2, 3], answer: '2' },
+            { type: 'fill-in', question: 'Proses di mana molekul bahan kimia terurai kepada ion-ion apabila dilarutkan di dalam air dikenali sebagai ___.', answer: 'pengionan' },
+            { type: 'mcq', question: 'Pelarut yang manakah TIDAK membenarkan asid etanoik menunjukkan sifat asidnya?', options: ['Air', 'Etanol', 'Propanon', 'Metanol'], answer: 'Propanon' },
+            { type: 'multi-select', question: 'Pilih DUA ciri asid lemah.', options: ['Mengion lengkap', 'Kepekatan ion H⁺ tinggi', 'Mengion separa', 'Kepekatan ion H⁺ rendah'], answer: ['Mengion separa', 'Kepekatan ion H⁺ rendah'] },
+            { type: 'mcq', question: 'Apakah definisi bagi alkali?', options: ['Bahan yang meneutralkan asid', 'Bahan yang larut dalam air menghasilkan ion H⁺', 'Bes yang larut dalam air menghasilkan ion OH⁻', 'Bes yang tidak larut dalam air'], answer: 'Bes yang larut dalam air menghasilkan ion OH⁻' },
+            { type: 'mcq', question: 'Mentol menyala dengan terang dalam larutan asid kuat kerana...', options: ['Kepekatan molekul asid tinggi', 'Kepekatan ion H⁺ tinggi', 'Larutan itu pekat', 'Tiada ion di dalamnya'], answer: 'Kepekatan ion H⁺ tinggi' },
+            { type: 'dropdown', question: 'Nilai pH bagi larutan alkali adalah ___ daripada 7.', options: ['kurang', 'lebih', 'sama dengan'], answer: 'lebih' },
+            { type: 'fill-in', question: 'Gas ___ yang dilarutkan dalam air akan membentuk larutan ammonia, sejenis alkali lemah.', answer: 'ammonia' },
+            { type: 'mcq', question: 'Manakah antara berikut digunakan untuk meneutralkan tanah pertanian yang berasid?', options: ['Cuka', 'Garam', 'Kapur', 'Asid sulfurik'], answer: 'Kapur' },
+            { type: 'mcq', question: 'Apakah fungsi utama air dalam menunjukkan kealkalian sesuatu bahan?', options: ['Untuk melarutkan bahan sahaja', 'Untuk membolehkan pengionan berlaku', 'Untuk menyejukkan bahan', 'Untuk menukarkan warna bahan'], answer: 'Untuk membolehkan pengionan berlaku' },
+            { type: 'multi-select', question: 'Pilih SEMUA bahan yang bersifat alkali.', options: ['Jus limau', 'Ubat gigi', 'Sabun', 'Cuka'], answer: ['Ubat gigi', 'Sabun'] },
+            { type: 'mcq', question: '"Semua alkali ialah bes, tetapi bukan semua bes ialah alkali." Pernyataan ini benar kerana...', options: ['Semua bes larut dalam air', 'Sesetengah bes tidak larut dalam air', 'Semua alkali tidak larut dalam air', 'Bes dan alkali adalah sama'], answer: 'Sesetengah bes tidak larut dalam air' },
+            { type: 'dropdown', question: 'Asid hidroklorik (HCl) ialah asid ___ kerana menghasilkan satu ion H⁺.', options: ['monoprotik', 'diprotik', 'triprotik'], answer: 'monoprotik' },
+            { type: 'fill-in', question: 'Bahan dalam ubat gastrik bertindak sebagai ___ untuk meneutralkan asid perut.', answer: 'bes' },
+            { type: 'mcq', question: 'Apakah pemerhatian apabila kertas litmus merah dicelup ke dalam larutan natrium hidroksida?', options: ['Menjadi biru', 'Menjadi merah', 'Tiada perubahan', 'Luntur'], answer: 'Menjadi biru' },
+            { type: 'mcq', question: 'Gas pencemar seperti sulfur dioksida menyebabkan fenomena...', options: ['Pemanasan global', 'Pulau haba', 'Hujan asid', 'Penipisan ozon'], answer: 'Hujan asid' },
+            { type: 'multi-select', question: 'Antara berikut, yang manakah merupakan alkali kuat? Pilih DUA.', options: ['Natrium hidroksida', 'Ammonia', 'Kalium hidroksida', 'Kalsium karbonat'], answer: ['Natrium hidroksida', 'Kalium hidroksida'] },
+            { type: 'fill-in', question: 'Kekuatan sesuatu asid bergantung pada darjah ___ nya.', answer: 'penceraian' }
+        ];
+
+        const quizStartScreen = document.getElementById('quiz-start-screen');
+        const quizContainer = document.getElementById('quiz-container');
+        const quizResultsScreen = document.getElementById('quiz-results-screen');
+        const startQuizBtn = document.getElementById('start-quiz-btn');
+        const nextQuestionBtn = document.getElementById('next-question-btn');
+        const retryQuizBtn = document.getElementById('retry-quiz-btn');
+        
+        let currentQuestions = []; let currentQuestionIndex = 0; let userAnswers = [];
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+        
+        function startQuiz() {
+            currentQuestions = [...allQuestions];
+            shuffleArray(currentQuestions);
+            currentQuestionIndex = 0;
+            userAnswers = [];
+            quizStartScreen.classList.add('hidden');
+            quizResultsScreen.classList.add('hidden');
+            quizContainer.classList.remove('hidden');
+            displayQuestion();
+        }
+
+        function displayQuestion() {
+            const questionData = currentQuestions[currentQuestionIndex];
+            const questionArea = document.getElementById('question-area');
+            let html = `<p class="font-semibold mb-4">${questionData.question}</p>`;
+            
+            if (questionData.options) {
+                let options = [...questionData.options];
+                shuffleArray(options);
+                switch (questionData.type) {
+                    case 'mcq': case 'multi-select':
+                        html += `<div class="space-y-2">`;
+                        const inputType = questionData.type === 'mcq' ? 'radio' : 'checkbox';
+                        options.forEach((opt, i) => {
+                            html += `<div class="quiz-option"><input type="${inputType}" id="q${currentQuestionIndex}_opt${i}" name="q${currentQuestionIndex}" value="${opt}" class="hidden"><label for="q${currentQuestionIndex}_opt${i}" class="block p-3 bg-gray-600 rounded-lg border-2 border-transparent cursor-pointer hover:bg-gray-500">${opt}</label></div>`;
+                        });
+                        html += `</div>`;
+                        break;
+                    case 'dropdown':
+                        html += `<select name="q${currentQuestionIndex}" class="w-full p-2 rounded bg-gray-600 border border-gray-500 text-white"><option value="">Pilih jawapan...</option>`;
+                        options.forEach(opt => { html += `<option value="${opt}">${opt}</option>`; });
+                        html += `</select>`;
+                        break;
+                }
+            } else if (questionData.type === 'fill-in') {
+                html += `<input type="text" name="q${currentQuestionIndex}" class="w-full p-2 rounded bg-gray-600 border border-gray-500 text-white" placeholder="Taip jawapan anda di sini...">`;
+            }
+            
+            questionArea.innerHTML = html;
+            document.getElementById('question-number').textContent = currentQuestionIndex + 1;
+            nextQuestionBtn.textContent = currentQuestionIndex === 19 ? 'Hantar Jawapan' : 'Seterusnya';
+        }
+        
+        function handleNextQuestion() {
+            const questionData = currentQuestions[currentQuestionIndex];
+            let answer;
+            switch (questionData.type) {
+                case 'mcq': {
+                    const checkedRadio = document.querySelector(`input[name="q${currentQuestionIndex}"]:checked`);
+                    answer = checkedRadio ? checkedRadio.value : "";
+                    break;
+                }
+                case 'dropdown': {
+                    const select = document.querySelector(`select[name="q${currentQuestionIndex}"]`);
+                    answer = select ? select.value : "";
+                    break;
+                }
+                case 'fill-in': {
+                    const input = document.querySelector(`input[name="q${currentQuestionIndex}"]`);
+                    answer = input ? input.value.trim().toLowerCase() : "";
+                    break;
+                }
+                case 'multi-select': {
+                    const checkboxes = document.querySelectorAll(`input[name="q${currentQuestionIndex}"]:checked`);
+                    answer = Array.from(checkboxes).map(cb => cb.value).sort();
+                    break;
+                }
+            }
+            userAnswers.push(answer);
+            currentQuestionIndex++;
+            if (currentQuestionIndex < 20) { displayQuestion(); } else { showResults(); }
+        }
+        
+        function showResults() {
+            let score = 0;
+            currentQuestions.forEach((q, i) => {
+                const userAnswer = userAnswers[i];
+                let correctAnswer = q.answer;
+                if (Array.isArray(correctAnswer)) { correctAnswer = correctAnswer.sort(); }
+                if (JSON.stringify(userAnswer) === JSON.stringify(correctAnswer) || (typeof userAnswer === 'string' && typeof correctAnswer === 'string' && userAnswer.toLowerCase() === correctAnswer.toLowerCase())) {
+                    score++;
+                }
+            });
+            
+            document.getElementById('final-score').textContent = score;
+            const scoreMessage = document.getElementById('score-message');
+            if (score >= 18) scoreMessage.textContent = 'Cemerlang! Pemahaman anda sangat mendalam!';
+            else if (score >= 15) scoreMessage.textContent = 'Bagus! Teruskan usaha anda!';
+            else if (score >= 10) scoreMessage.textContent = 'Baik, tetapi masih ada ruang untuk penambahbaikan.';
+            else scoreMessage.textContent = 'Jangan putus asa! Cuba ulangkaji dan jawab semula.';
+            
+            quizContainer.classList.add('hidden');
+            quizResultsScreen.classList.remove('hidden');
+        }
+
+        startQuizBtn.addEventListener('click', startQuiz);
+        nextQuestionBtn.addEventListener('click', handleNextQuestion);
+        retryQuizBtn.addEventListener('click', startQuiz);
+    });
+    </script>
+</body>
+</html>
+
